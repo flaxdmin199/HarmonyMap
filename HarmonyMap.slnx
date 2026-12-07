@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HarmonyMap.Cli/HarmonyMap.Cli.csproj" />
+    <Project Path="src/HarmonyMap.Core/HarmonyMap.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HarmonyMap.Tests/HarmonyMap.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Fixtures/">
+    <Project Path="tests/Fixtures/Example.ModA/Example.ModA.csproj" />
+    <Project Path="tests/Fixtures/Example.ModB/Example.ModB.csproj" />
+    <Project Path="tests/Fixtures/HarmonyLib/HarmonyLib.csproj" />
+  </Folder>
+  <Folder Name="/tests/Fixtures/GameLib/">
+    <Project Path="tests/Fixtures/GameLib/Assembly-CSharp.csproj" />
+  </Folder>
+</Solution>

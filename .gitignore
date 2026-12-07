@@ -1,0 +1,46 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+
+## Rider / Visual Studio / VS Code
+.vs/
+.idea/
+.vscode/
+*.sln.docstates
+
+## Test and coverage output
+TestResults/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.trx
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+## Local scan output
+harmony-map.html
+harmony-map.json
+*.log
+
+## OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Local secrets
+*.env
+.env.*
+secrets.json
+*.pfx
+*.snk

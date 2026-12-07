@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  build-test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore
+        run: dotnet restore HarmonyMap.slnx
+
+      - name: Build
+        run: dotnet build HarmonyMap.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test HarmonyMap.slnx -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore
+
+  smoke-scan:
+    name: Smoke scan fixtures
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build
+        run: dotnet build HarmonyMap.slnx -c Release
+
+      - name: Collect fixture mods
+        run: |
+          mkdir -p sample/plugins
+          cp tests/Fixtures/Example.ModA/bin/Release/net9.0/Example.ModA.dll sample/plugins/
+          cp tests/Fixtures/Example.ModB/bin/Release/net9.0/Example.ModB.dll sample/plugins/
+
+      - name: Run hmap on fixtures
+        run: |
+          set +e
+          dotnet src/HarmonyMap.Cli/bin/Release/net9.0/hmap.dll scan \
+            --plugins sample/plugins \
+            --html sample/harmony-map.html \
+            --json sample/harmony-map.json \
+            --title "CI smoke scan" \
+            --fail-on-conflict
+          code=$?
+          set -e
+          echo "hmap exit code: $code"
+          # Fixtures intentionally contain a shared target, so exit code 2 is the expected outcome.
+          test "$code" -eq 2
+
+      - name: Upload sample report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-report
+          path: sample/harmony-map.*

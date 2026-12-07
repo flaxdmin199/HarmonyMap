@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>hmap</AssemblyName>
+    <RootNamespace>HarmonyMap.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>hmap</ToolCommandName>
+    <PackageId>HarmonyMap.Cli</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>flaxdmin199</Authors>
+    <Description>Visual Harmony patch map and conflict detector for BepInEx / Unity modpacks.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>harmony;bepinex;unity;modding;mono-cecil</PackageTags>
+    <RepositoryUrl>https://github.com/flaxdmin199/HarmonyMap</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HarmonyMap.Core\HarmonyMap.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Spectre.Console" Version="0.50.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

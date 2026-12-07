@@ -1,0 +1,32 @@
+name: Bug report
+description: Something is wrong in a scan or report
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: HarmonyMap version
+      placeholder: "0.1.0 (from hmap --help or the report footer)"
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game and mod loader
+      placeholder: "e.g. Valheim, BepInEx 5.4.23"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output. Attach the JSON report if you can (remove paths you do not want to share).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics shown in the report
+      render: text
