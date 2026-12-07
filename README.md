@@ -12,7 +12,7 @@
   <p><strong>A local, read-only map of every detectable Harmony patch in a BepInEx modpack.</strong></p>
   <p>Find shared targets, ordering gaps, IL-level collisions and dependency drift<br/>without starting the game or executing a single mod assembly.</p>
 
-  [**Download**](https://github.com/flaxdmin199/HarmonyMap/releases/latest) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**Live demo**](https://flaxdmin199.github.io/HarmonyMap/demo.html) &nbsp;·&nbsp; [**The report**](#the-report) &nbsp;·&nbsp; [**Use in CI**](#use-in-ci) &nbsp;·&nbsp; [**Roadmap**](ROADMAP.md)
+  [**Download**](https://github.com/flaxdmin199/HarmonyMap/releases/latest) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**Project site**](https://flaxdmin199.github.io/HarmonyMap/) &nbsp;·&nbsp; [**Live report**](https://flaxdmin199.github.io/HarmonyMap/demo.html) &nbsp;·&nbsp; [**Use in CI**](#use-in-ci) &nbsp;·&nbsp; [**Roadmap**](ROADMAP.md)
 
 </div>
 
@@ -53,8 +53,11 @@ Assemblies are inspected as metadata only. HarmonyMap never loads plugins, calls
 </table>
 
 <p align="center">
-  <img src="docs/terminal-demo.png" alt="HarmonyMap terminal output showing two shared patch targets" width="94%" />
+  <a href="https://flaxdmin199.github.io/HarmonyMap/demo.html">
+    <img src="docs/terminal-demo.gif" alt="Animated HarmonyMap scan showing shared Harmony patch targets" width="94%" />
+  </a>
 </p>
+<p align="center"><sub>Real CLI flow rendered from the deterministic test fixtures. <a href="docs/terminal-demo.png">View the static frame</a>.</sub></p>
 
 ---
 
@@ -246,6 +249,8 @@ dotnet run --project src/HarmonyMap.Cli -- --help
 
 The test suite compiles synthetic game and mod assemblies covering overloads, split attributes, priorities, ordering constraints, BepInEx metadata, constructors and runtime-selected targets.
 
+Repository media is reproducible too: run `python scripts/render_demo.py` and `python scripts/render_social.py` with Pillow installed to regenerate the terminal animation and social preview.
+
 <details>
 <summary>Project layout</summary>
 
@@ -254,7 +259,8 @@ src/HarmonyMap.Core/      Cecil scanner, report model, JSON and HTML writers
 src/HarmonyMap.Cli/       hmap CLI and .NET tool package
 tests/HarmonyMap.Tests/   integration test suite
 tests/Fixtures/           synthetic Harmony, game and mod assemblies
-docs/                     CLI reference and repository media
+docs/                     project site, live report, CLI reference and media
+scripts/                  deterministic PNG, GIF and social-card renderers
 ```
 
 </details>

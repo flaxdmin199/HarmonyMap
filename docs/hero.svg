@@ -1,117 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" role="img" aria-labelledby="title desc">
-  <title id="title">HarmonyMap</title>
-  <desc id="desc">See every Harmony patch. Find the collision before it finds you.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="600" viewBox="0 0 1440 600" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">HarmonyMap</title>
+  <desc id="heroDesc">Static Harmony patch analysis. Map every patch and find collisions before starting the game.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07101d"/>
-      <stop offset="0.52" stop-color="#0b1830"/>
-      <stop offset="1" stop-color="#101534"/>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a13"/>
+      <stop offset=".48" stop-color="#0a172b"/>
+      <stop offset="1" stop-color="#111735"/>
     </linearGradient>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5fb2ff"/>
-      <stop offset="1" stop-color="#a78bfa"/>
+    <linearGradient id="hBrand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#62c3ff"/>
+      <stop offset=".52" stop-color="#7d9cff"/>
+      <stop offset="1" stop-color="#b184ff"/>
     </linearGradient>
-    <radialGradient id="glowA">
-      <stop offset="0" stop-color="#5fb2ff" stop-opacity=".24"/>
+    <radialGradient id="hGlowBlue" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#5fb2ff" stop-opacity=".28"/>
       <stop offset="1" stop-color="#5fb2ff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowB">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity=".2"/>
+    <radialGradient id="hGlowViolet" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".24"/>
       <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
     </radialGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity=".38"/>
-    </filter>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M36 0H0V36" fill="none" stroke="#5fb2ff" stroke-opacity=".055"/>
+    <pattern id="hGrid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#8bc8ff" stroke-opacity=".045"/>
+      <circle cx="0" cy="0" r="1" fill="#8bc8ff" fill-opacity=".12"/>
     </pattern>
+    <filter id="hShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="22" stdDeviation="25" flood-color="#000" flood-opacity=".42"/>
+    </filter>
+    <clipPath id="hClip"><rect width="1440" height="600" rx="34"/></clipPath>
   </defs>
 
-  <rect width="1440" height="560" rx="30" fill="url(#bg)"/>
-  <rect width="1440" height="560" rx="30" fill="url(#grid)"/>
-  <ellipse cx="1210" cy="20" rx="470" ry="390" fill="url(#glowB)"/>
-  <ellipse cx="170" cy="520" rx="520" ry="380" fill="url(#glowA)"/>
-  <path d="M0 480C240 425 390 530 620 478S1040 390 1440 470V530a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30Z" fill="#07101d" opacity=".62"/>
-
-  <!-- Brand mark -->
-  <g transform="translate(108 108)" filter="url(#shadow)">
-    <rect width="98" height="98" rx="26" fill="#0d1c32" stroke="#31496b" stroke-width="2"/>
-    <path d="M28 24v50M70 24v50M28 49h42" fill="none" stroke="url(#brand)" stroke-width="10" stroke-linecap="round"/>
-    <circle cx="28" cy="24" r="5" fill="#e9f1ff"/>
-    <circle cx="70" cy="74" r="5" fill="#e9f1ff"/>
+  <g clip-path="url(#hClip)">
+    <rect width="1440" height="600" fill="url(#hBg)"/>
+    <rect width="1440" height="600" fill="url(#hGrid)"/>
+    <ellipse cx="-30" cy="550" rx="620" ry="430" fill="url(#hGlowBlue)"/>
+    <ellipse cx="1320" cy="30" rx="520" ry="440" fill="url(#hGlowViolet)"/>
+    <path d="M0 494C224 432 395 555 657 492s471-76 783-8v116H0Z" fill="#050b15" opacity=".72"/>
+    <path d="M0 505C232 443 398 559 655 505s489-82 785-8" fill="none" stroke="#5fb2ff" stroke-opacity=".12" stroke-width="2"/>
   </g>
+  <rect x="1.5" y="1.5" width="1437" height="597" rx="32.5" fill="none" stroke="#253a59" stroke-width="3"/>
 
-  <!-- Main copy -->
-  <text x="232" y="157" fill="#8fa3bf" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">STATIC HARMONY PATCH ANALYSIS</text>
-  <text x="104" y="268" fill="#e9f1ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-3">Harmony<tspan fill="url(#brand)">Map</tspan></text>
-  <text x="109" y="324" fill="#b8c8dc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28">See every patch. Find the collision before it finds you.</text>
-
-  <!-- Feature pills -->
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
-    <g transform="translate(108 382)">
-      <rect width="214" height="48" rx="24" fill="#0e2035" stroke="#284461"/>
-      <circle cx="27" cy="24" r="6" fill="#4fd58f"/>
-      <text x="45" y="30" fill="#dce9f8">No code execution</text>
-    </g>
-    <g transform="translate(338 382)">
-      <rect width="176" height="48" rx="24" fill="#0e2035" stroke="#284461"/>
-      <circle cx="27" cy="24" r="6" fill="#5fb2ff"/>
-      <text x="45" y="30" fill="#dce9f8">HTML + JSON</text>
-    </g>
-    <g transform="translate(530 382)">
-      <rect width="138" height="48" rx="24" fill="#0e2035" stroke="#284461"/>
-      <circle cx="27" cy="24" r="6" fill="#a78bfa"/>
-      <text x="45" y="30" fill="#dce9f8">CI-ready</text>
-    </g>
+  <!-- Logo + eyebrow -->
+  <g transform="translate(106 95)" filter="url(#hShadow)">
+    <rect width="92" height="92" rx="25" fill="#0c1a30" stroke="#314c70" stroke-width="2"/>
+    <path d="M27 22v48M65 22v48M27 46h38" fill="none" stroke="url(#hBrand)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="27" cy="22" r="5.5" fill="#f0f7ff"/>
+    <circle cx="65" cy="70" r="5.5" fill="#f0f7ff"/>
+    <circle cx="46" cy="46" r="7" fill="#ff738e"/>
   </g>
+  <text x="222" y="131" fill="#88a2c3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="750" letter-spacing="4.2">STATIC HARMONY PATCH ANALYSIS</text>
+  <text x="222" y="168" fill="#d3e1f1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">read-only &#183; offline &#183; CI-ready</text>
 
-  <!-- Topology illustration -->
-  <g transform="translate(920 86)" filter="url(#shadow)">
-    <rect width="404" height="380" rx="28" fill="#0a1526" stroke="#263b59" stroke-width="2"/>
-    <circle cx="32" cy="31" r="6" fill="#ff6b7a"/>
-    <circle cx="54" cy="31" r="6" fill="#ffd166"/>
-    <circle cx="76" cy="31" r="6" fill="#4fd58f"/>
-    <text x="202" y="36" fill="#6f86a4" text-anchor="middle" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="14">patch topology</text>
-    <path d="M0 58H404" stroke="#1c2e48" stroke-width="2"/>
+  <!-- Copy -->
+  <text x="104" y="290" fill="#edf5ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="90" font-weight="800" letter-spacing="-4">Harmony<tspan fill="url(#hBrand)">Map</tspan></text>
+  <text x="108" y="344" fill="#b7c9df" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="27">See every patch. Find the collision before it finds you.</text>
+  <text x="108" y="383" fill="#7990ad" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18">BepInEx &#183; HarmonyX &#183; Unity &#183; Mono.Cecil</text>
 
-    <g stroke="#304c70" stroke-width="3" fill="none">
-      <path d="M146 117C176 117 164 180 190 184"/>
-      <path d="M146 190H190"/>
-      <path d="M146 263C176 263 164 200 190 196"/>
-      <path d="M302 190H322"/>
+  <!-- Pills -->
+  <g transform="translate(108 430)" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">
+    <g>
+      <rect width="210" height="48" rx="24" fill="#0c1b30" stroke="#294461"/>
+      <circle cx="26" cy="24" r="6" fill="#4fd58f"/>
+      <text x="43" y="30" fill="#dce9f8">no code execution</text>
     </g>
-    <g font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="14">
-      <g>
-        <rect x="22" y="94" width="124" height="46" rx="12" fill="#102941" stroke="#3c78a8"/>
-        <circle cx="42" cy="117" r="5" fill="#5fb2ff"/>
-        <text x="56" y="122" fill="#dce9f8">Prefix</text>
-      </g>
-      <g>
-        <rect x="22" y="167" width="124" height="46" rx="12" fill="#102b26" stroke="#377a64"/>
-        <circle cx="42" cy="190" r="5" fill="#4fd58f"/>
-        <text x="56" y="195" fill="#dce9f8">Postfix</text>
-      </g>
-      <g>
-        <rect x="22" y="240" width="124" height="46" rx="12" fill="#2b213c" stroke="#7055a8"/>
-        <circle cx="42" cy="263" r="5" fill="#a78bfa"/>
-        <text x="56" y="268" fill="#dce9f8">Transpiler</text>
-      </g>
-      <g>
-        <rect x="190" y="154" width="112" height="72" rx="16" fill="#2d2029" stroke="#a74b61" stroke-width="2"/>
-        <text x="246" y="183" text-anchor="middle" fill="#ff9ca8" font-size="11">SHARED TARGET</text>
-        <text x="246" y="206" text-anchor="middle" fill="#f3dce2" font-size="13">TakeDamage</text>
-      </g>
-      <g>
-        <rect x="322" y="158" width="62" height="64" rx="15" fill="#172336" stroke="#4b6385"/>
-        <text x="353" y="184" text-anchor="middle" fill="#8fa3bf" font-size="11">RISK</text>
-        <text x="353" y="206" text-anchor="middle" fill="#ffd166" font-size="15" font-weight="700">WARN</text>
-      </g>
+    <g transform="translate(225)">
+      <rect width="179" height="48" rx="24" fill="#0c1b30" stroke="#294461"/>
+      <circle cx="26" cy="24" r="6" fill="#62c3ff"/>
+      <text x="43" y="30" fill="#dce9f8">HTML + JSON</text>
     </g>
-    <g transform="translate(22 321)">
-      <rect width="360" height="36" rx="10" fill="#0d1d30"/>
-      <text x="15" y="23" fill="#7f95b0" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12">2 mods · 3 patches · ordering visible</text>
+    <g transform="translate(419)">
+      <rect width="166" height="48" rx="24" fill="#0c1b30" stroke="#294461"/>
+      <circle cx="26" cy="24" r="6" fill="#b184ff"/>
+      <text x="43" y="30" fill="#dce9f8">cross-platform</text>
     </g>
   </g>
 
-  <text x="108" y="505" fill="#687e99" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="15">BepInEx · Harmony · HarmonyX · Mono.Cecil · .NET 9</text>
+  <!-- App mockup -->
+  <g transform="translate(839 70)" filter="url(#hShadow)">
+    <rect width="500" height="445" rx="26" fill="#081220" stroke="#29415f" stroke-width="2"/>
+    <rect x="1" y="1" width="498" height="59" rx="25" fill="#0d1a2e"/>
+    <path d="M1 60H499" stroke="#243a57"/>
+    <circle cx="30" cy="30" r="6" fill="#ff6b7a"/>
+    <circle cx="52" cy="30" r="6" fill="#ffd166"/>
+    <circle cx="74" cy="30" r="6" fill="#4fd58f"/>
+    <text x="250" y="36" fill="#728ba9" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="13">HARMONY PATCH TOPOLOGY</text>
+
+    <g transform="translate(30 86)">
+      <rect width="440" height="82" rx="17" fill="#0c192c" stroke="#2a405c"/>
+      <rect x="14" y="14" width="76" height="25" rx="12.5" fill="#361a28" stroke="#7b3447"/>
+      <text x="52" y="31" fill="#ff8099" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="800">CRITICAL</text>
+      <text x="105" y="32" fill="#dbe9f9" font-family="Cascadia Mono, Consolas, monospace" font-size="15">Player.TakeDamage(int)</text>
+      <text x="16" y="63" fill="#7188a5" font-family="Segoe UI, Arial" font-size="13">3 patches &#183; 2 mods &#183; competing IL rewrites</text>
+      <circle cx="393" cy="41" r="24" fill="#301824" stroke="#7b3447"/>
+      <text x="393" y="48" fill="#ff8099" text-anchor="middle" font-family="Segoe UI, Arial" font-size="20" font-weight="800">3</text>
+    </g>
+
+    <g transform="translate(48 194)">
+      <path d="M88 28C150 28 126 89 192 89M88 89H192M88 150C150 150 126 89 192 89M240 89H318" fill="none" stroke="#355273" stroke-width="3"/>
+      <g font-family="Cascadia Mono, Consolas, monospace" font-size="12">
+        <rect width="88" height="48" rx="12" fill="#10243b" stroke="#35628a"/><text x="44" y="29" fill="#79c9ff" text-anchor="middle">Prefix</text>
+        <rect y="65" width="88" height="48" rx="12" fill="#26192f" stroke="#614379"/><text x="44" y="94" fill="#c29aff" text-anchor="middle">Postfix</text>
+        <rect y="126" width="88" height="48" rx="12" fill="#321a25" stroke="#814052"/><text x="44" y="155" fill="#ff8196" text-anchor="middle">Transpiler</text>
+        <rect x="192" y="63" width="122" height="52" rx="14" fill="#3a1926" stroke="#9b435b"/><text x="253" y="85" fill="#ff8ea3" text-anchor="middle">shared target</text><text x="253" y="102" fill="#a7596a" text-anchor="middle">collision</text>
+        <rect x="318" y="65" width="96" height="48" rx="12" fill="#10243b" stroke="#35628a"/><text x="366" y="94" fill="#79c9ff" text-anchor="middle">report</text>
+      </g>
+      <circle cx="192" cy="89" r="10" fill="#ff6b7a"/>
+      <circle cx="192" cy="89" r="10" fill="none" stroke="#ff6b7a" stroke-width="3" opacity=".7">
+        <animate attributeName="r" values="10;24;10" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".7;0;.7" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <g transform="translate(30 390)" font-family="Segoe UI, Arial" font-size="12">
+      <circle cx="7" cy="7" r="6" fill="#4fd58f"/>
+      <text x="21" y="12" fill="#89a1bd">metadata only</text>
+      <text x="432" y="12" fill="#566c88" text-anchor="end">8 patches &#183; 5 targets</text>
+    </g>
+  </g>
+
+  <path d="M36 2H1404" stroke="url(#hBrand)" stroke-opacity=".38" stroke-width="2"/>
 </svg>

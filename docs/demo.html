@@ -1,65 +1,95 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HarmonyMap report</title>
-<style>:root{color-scheme:dark;--bg:#07101d;--panel:rgba(16,27,45,.86);--text:#e9f1ff;--muted:#8fa3bf;--line:#243650;--blue:#5fb2ff;--green:#4fd58f;--yellow:#ffd166;--red:#ff6b7a;--violet:#a78bfa}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#17365c 0,#07101d 55%,#04080f 100%);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+<title>Example modpack: Mod A + Mod B</title>
+<style>:root{color-scheme:dark;--bg:#050a13;--panel:rgba(13,25,44,.78);--text:#edf5ff;--muted:#8ba0ba;--line:#243a57;--ls:#315071;--blue:#62c3ff;--green:#4fd58f;--yellow:#ffd166;--red:#ff738e;--violet:#b184ff;--mono:"Cascadia Code",ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 600px at 8% -10%,rgba(55,123,190,.24),transparent 62%),radial-gradient(760px 520px at 96% 6%,rgba(133,88,210,.18),transparent 60%),var(--bg);color:var(--text);font:14px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(120,175,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,175,230,.05) 1px,transparent 1px);background-size:44px 44px}
 a{color:var(--blue)}
-.shell{max-width:1180px;margin:auto;padding:32px 20px 56px}
-.hero{display:flex;gap:24px;justify-content:space-between;align-items:stretch;padding:32px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(95,178,255,.16),rgba(167,139,250,.08)),var(--panel);box-shadow:0 24px 80px rgba(0,0,0,.4)}
-.eyebrow{margin:0 0 8px;color:var(--blue);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}
-h1{margin:0;font-size:44px;line-height:1.05;letter-spacing:-.03em}
-.sub{max-width:760px;color:var(--muted);font-size:15px;margin:12px 0 0}
-.status-card{min-width:220px;padding:22px;border:1px solid var(--line);border-radius:22px;background:rgba(7,16,29,.75);display:flex;flex-direction:column;justify-content:center;gap:6px}
-.status-card strong{font-size:56px;line-height:1}
-.status-card small,.muted{color:var(--muted)}
-.status-critical{border-color:rgba(255,107,122,.5)}.status-warning{border-color:rgba(255,209,102,.5)}.status-ok{border-color:rgba(79,213,143,.5)}
+.shell{max-width:1200px;margin:auto;padding:30px 20px 60px}
+.hero{display:flex;gap:28px;justify-content:space-between;align-items:stretch;padding:34px;border:1px solid var(--ls);border-radius:28px;background:linear-gradient(135deg,rgba(98,195,255,.13),rgba(177,132,255,.07) 60%,transparent),rgba(13,25,44,.78);box-shadow:0 28px 90px rgba(0,0,0,.42)}
+.brand-lockup{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.brand-mark{position:relative;width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#14294a,#070f1e);border:1px solid var(--ls);flex:none}
+.brand-mark i,.brand-mark b{position:absolute;top:8px;width:4px;height:19px;border-radius:2px;background:linear-gradient(180deg,var(--blue),var(--violet))}
+.brand-mark i{left:9px}.brand-mark b{right:9px}
+.brand-mark em{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,115,142,.2)}
+.eyebrow{margin:0;color:var(--blue);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}
+.eyebrow small{margin-left:8px;color:var(--muted);letter-spacing:.06em;font-weight:600;text-transform:none}
+h1{margin:0;font-size:44px;line-height:1.04;letter-spacing:-.035em}
+.sub{max-width:760px;color:var(--muted);font-size:14px;margin:14px 0 0;line-height:1.65}
+.status-card{min-width:240px;padding:24px;border:1px solid var(--line,var(--ls));border-radius:22px;background:rgba(5,10,19,.75);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.status-critical{border-color:rgba(255,115,142,.52);background:rgba(255,115,142,.03)}.status-warning{border-color:rgba(255,209,102,.52);background:rgba(255,209,102,.03)}.status-ok{border-color:rgba(79,213,143,.52);background:rgba(79,213,143,.03)}
+.status-top{display:flex;align-items:center;justify-content:space-between}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--pc,#4fd58f);animation:pls 2.4s infinite}
+.status-critical .pulse{--pc:var(--red)}.status-warning .pulse{--pc:var(--yellow)}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 7px transparent}}
+.status-card strong{font-size:58px;line-height:1;letter-spacing:-.04em}
+.muted{color:var(--muted)}
+.status-breakdown{display:flex;gap:16px;font-size:12px;color:var(--muted)}
+.status-breakdown span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot.critical{background:var(--red)}.dot.warning{background:var(--yellow)}
 .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0}
-.metric{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
-.metric span,.metric em{display:block;color:var(--muted);font-style:normal;font-size:12px}
+.metric{padding:18px 20px;border:1px solid var(--ls);border-radius:20px;background:rgba(13,25,44,.78);transition:.2s transform,.2s border-color}
+.metric:hover{border-color:var(--blue);transform:translateY(-2px)}
+.metric span,.metric em{display:block;color:var(--muted);font-style:normal;font-size:11px}
 .metric span{text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.metric strong{display:block;font-size:32px;margin:4px 0}
-.toolbar{position:sticky;top:0;z-index:2;display:flex;gap:10px;margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:18px;background:rgba(7,16,29,.9);backdrop-filter:blur(12px)}
-input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#060d19;color:var(--text);font:inherit}
-button{border:1px solid var(--line);border-radius:12px;background:#132540;color:var(--text);padding:0 14px;cursor:pointer;font:inherit}
-button:hover{background:#1a3254}
-.panel{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
-.panel-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.panel-title h2{margin:0;font-size:21px}
-.panel-title span,footer{color:var(--muted)}
+.metric strong{display:block;font-size:34px;margin:5px 0 3px;letter-spacing:-.03em;background:linear-gradient(110deg,#f4f9ff,#9ad4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:10px;margin:18px 0;padding:10px;border:1px solid var(--ls);border-radius:18px;background:rgba(5,10,19,.88);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.search{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--ls);border-radius:12px;background:#050b15;transition:border-color .2s}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(98,195,255,.13)}
+.search span{color:var(--muted);font-size:15px}
+.search input{flex:1;padding:12px 4px;border:0;background:transparent;color:var(--text);font:inherit;outline:none;min-width:0}
+.search kbd{color:var(--muted);border:1px solid var(--ls);border-radius:6px;padding:1px 7px;font:600 11px var(--mono)}
+.match-count{color:var(--muted);font-size:12px;white-space:nowrap;padding:0 4px}
+.match-count.empty-match{color:var(--red)}
+button{border:1px solid var(--ls);border-radius:12px;background:#0f2240;color:var(--text);padding:11px 14px;cursor:pointer;font:600 13px inherit;transition:.2s background,.2s border-color}
+button:hover{background:#172e51;border-color:var(--blue)}
+.panel{margin-top:18px;padding:22px;border:1px solid var(--ls);border-radius:24px;background:rgba(13,25,44,.78);box-shadow:0 14px 48px rgba(0,0,0,.22)}
+.accent-panel{border-color:var(--ls);background:linear-gradient(160deg,rgba(255,115,142,.045),transparent 38%),rgba(13,25,44,.78)}
+.panel-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.section-kicker{margin:0 0 4px;color:var(--blue);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800}
+.panel-title h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.panel-title span{color:var(--muted);font-size:13px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.pill.ok{background:rgba(79,213,143,.15);color:var(--green)}
-.pill.warning{background:rgba(255,209,102,.15);color:var(--yellow)}
-.pill.critical,.pill.error{background:rgba(255,107,122,.15);color:var(--red)}
-.pill.info{background:rgba(95,178,255,.15);color:var(--blue)}
-.tag{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px}
-details{border:1px solid var(--line);border-radius:16px;background:rgba(7,16,29,.5);margin:10px 0;overflow:hidden}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border:1px solid transparent}
+.pill.ok{background:rgba(79,213,143,.13);color:var(--green);border-color:rgba(79,213,143,.3)}
+.pill.warning{background:rgba(255,209,102,.13);color:var(--yellow);border-color:rgba(255,209,102,.3)}
+.pill.critical,.pill.error{background:rgba(255,115,142,.13);color:var(--red);border-color:rgba(255,115,142,.3)}
+.pill.info{background:rgba(98,195,255,.13);color:var(--blue);border-color:rgba(98,195,255,.3)}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:3px 11px;border-radius:999px;border:1px solid var(--ls);background:rgba(98,195,255,.05);color:#b6c6d9;font-size:12px}
+details{border:1px solid var(--ls);border-radius:16px;background:rgba(5,10,19,.52);margin:10px 0;overflow:hidden;transition:.2s border-color}
+details:hover{border-color:var(--blue)}
+details[open]>summary{border-bottom:1px solid var(--ls);background:rgba(98,195,255,.03)}
 summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary strong{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all}
-summary em{color:var(--muted);font-style:normal;white-space:nowrap}
-.reason{margin:0 16px 10px;color:var(--muted)}
-.mods{margin:0 16px 6px}
+summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
+summary strong{flex:1;font-family:var(--mono);font-size:13px;word-break:break-all;font-weight:600}
+summary em{color:var(--muted);font-style:normal;white-space:nowrap;font-size:12px}
+.reason{margin:12px 16px 10px;padding:10px 14px;border-left:2px solid var(--ls);color:#b6c6d9;background:rgba(98,195,255,.04);border-radius:0 10px 10px 0}
+.mods{margin:0 16px 10px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.num{text-align:right}
-code{color:#b7dcff;background:rgba(95,178,255,.08);border:1px solid rgba(95,178,255,.16);border-radius:6px;padding:1px 5px;font-size:12px}
-.kind{font-weight:800}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--ls);vertical-align:top}
+tbody tr:hover td{background:rgba(98,195,255,.03)}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+code{color:#b7dcff;background:rgba(98,195,255,.08);border:1px solid rgba(98,195,255,.16);border-radius:6px;padding:1px 6px;font-size:12px;font-family:var(--mono)}
+.kind{font-weight:800;font-size:12px}
 .kind-prefix{color:var(--blue)}.kind-postfix{color:var(--green)}.kind-transpiler,.kind-ilmanipulator,.kind-reversepatch{color:var(--red)}.kind-finalizer{color:var(--violet)}
-.empty{padding:24px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
+.empty{padding:28px;border:1px dashed var(--ls);border-radius:16px;color:var(--muted);text-align:center}
 .hidden{display:none!important}
 small{color:var(--muted)}
-footer{text-align:center;margin-top:26px;font-size:13px}
-@media(max-width:900px){.hero,.grid2{display:block}.status-card{margin-top:18px}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}.toolbar{position:static;flex-wrap:wrap}.toolbar input{flex-basis:100%}}</style></head><body>
+footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;font-size:13px;color:var(--muted)}
+.footer-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--ls);background:linear-gradient(145deg,#14294a,#070f1e);color:var(--blue);font-weight:900;font-family:var(--mono)}
+@media(max-width:900px){.hero,.grid2{display:block}.status-card{margin-top:18px}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}.toolbar{position:static;flex-wrap:wrap}.search{flex-basis:100%}.panel-title{display:block}.panel-title span{margin-top:4px}}</style></head><body>
 <div class="shell">
 <header class="hero">
-<div class="hero-text"><p class="eyebrow">HarmonyMap</p>
-<h1>HarmonyMap report</h1>
-<p class="sub">Scanned <code>BepInEx/plugins</code><br>Example scan &middot; HarmonyMap 0.1.1</p></div>
-<div class="status-card status-warning"><span class="pill warning">Review needed</span><strong>2</strong><span class="muted">shared targets</span><small>0 critical &middot; 1 warning</small></div></header>
+<div class="hero-text"><div class="brand-lockup"><span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span><p class="eyebrow">HarmonyMap <small>static report</small></p></div>
+<h1>Example modpack: Mod A + Mod B</h1>
+<p class="sub">Scanned <code>BepInEx/plugins</code><br>2026-12-07 18:08 +03:00 &middot; HarmonyMap 0.1.1+8ae39afb0ae8a557e5b7fc29591f76a88d53270c</p></div>
+<div class="status-card status-warning"><div class="status-top"><span class="pill warning">Review needed</span><span class="pulse" aria-hidden="true"></span></div><strong>2</strong><span class="muted">shared targets</span><div class="status-breakdown"><span><i class="dot critical"></i>0 critical</span><span><i class="dot warning"></i>1 warning</span></div></div></header>
 <section class="metrics">
 <div class="metric"><span>Assemblies</span><strong>2</strong><em>2 with patches</em></div>
 <div class="metric"><span>Patch classes</span><strong>7</strong><em>Harmony containers</em></div>
@@ -67,8 +97,8 @@ footer{text-align:center;margin-top:26px;font-size:13px}
 <div class="metric"><span>Targets</span><strong>5</strong><em>game methods touched</em></div>
 <div class="metric"><span>Diagnostics</span><strong>1</strong><em>notes and risks</em></div>
 </section>
-<section class="toolbar"><input id="q" type="search" placeholder="Filter by target, mod, assembly or patch kind" oninput="filterRows()"><button type="button" onclick="expandAll()">Expand all</button><button type="button" onclick="collapseAll()">Collapse all</button></section>
-<section class="panel"><div class="panel-title"><h2>Conflict hot spots</h2><span>sorted by severity</span></div>
+<section class="toolbar"><label class="search"><span aria-hidden="true">вЊ•</span><input id="q" type="search" placeholder="Filter targets, mods, assemblies or patch kinds" oninput="filterRows()"><kbd>/</kbd></label><span id="match-count" class="match-count">All rows</span><button type="button" onclick="expandAll()">Expand all</button><button type="button" onclick="collapseAll()">Collapse all</button></section>
+<section class="panel accent-panel"><div class="panel-title"><div><p class="section-kicker">Investigation queue</p><h2>Conflict hot spots</h2></div><span>2 shared targets В· sorted by severity</span></div>
 <details class="row" open data-search="game.player.takedamage(system.int32) example mod a example mod b an il-level patch shares this target with another mod. review ordering and whether the transpiler still finds its anchor instructions. warning">
 <summary><span class="pill warning">warning</span><strong>Game.Player.TakeDamage(System.Int32)</strong><em>3 patches &middot; 2 mods</em></summary>
 <p class="reason">An IL-level patch shares this target with another mod. Review ordering and whether the transpiler still finds its anchor instructions.</p>
@@ -89,7 +119,7 @@ footer{text-align:center;margin-top:26px;font-size:13px}
 </tbody></table></div>
 </details>
 </section>
-<section class="panel"><div class="panel-title"><h2>Target map</h2><span>every patched game method</span></div>
+<section class="panel"><div class="panel-title"><div><p class="section-kicker">Complete topology</p><h2>Target map</h2></div><span>5 patched game methods</span></div>
 <details class="row" data-search="game.player.takedamage(system.int32) example mod a example mod b">
 <summary><strong>Game.Player.TakeDamage(System.Int32)</strong><em>3 patches &middot; 2 mods</em></summary>
 <div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
@@ -126,16 +156,18 @@ footer{text-align:center;margin-top:26px;font-size:13px}
 </section>
 <section class="grid2">
 <div class="panel"><div class="panel-title"><h2>Assemblies</h2><span>plugins found</span></div><div class="scroll"><table><thead><tr><th>Assembly</th><th>Mod</th><th>Version</th><th class="num">Patch classes</th></tr></thead><tbody>
-<tr class="row" data-search="example.moda example mod a example.mod.a BepInEx/plugins\example.moda.dll"><td><code title="BepInEx/plugins\Example.ModA.dll">Example.ModA</code></td><td>Example Mod A</td><td>1.0.0</td><td class="num">3</td></tr>
-<tr class="row" data-search="example.modb example mod b example.mod.b BepInEx/plugins\example.modb.dll"><td><code title="BepInEx/plugins\Example.ModB.dll">Example.ModB</code></td><td>Example Mod B</td><td>2.1.0</td><td class="num">4</td></tr>
+<tr class="row" data-search="example.moda example mod a example.mod.a bepinex/plugins/example.moda.dll"><td><code title="BepInEx/plugins/Example.ModA.dll">Example.ModA</code></td><td>Example Mod A</td><td>1.0.0</td><td class="num">3</td></tr>
+<tr class="row" data-search="example.modb example mod b example.mod.b bepinex/plugins/example.modb.dll"><td><code title="BepInEx/plugins/Example.ModB.dll">Example.ModB</code></td><td>Example Mod B</td><td>2.1.0</td><td class="num">4</td></tr>
 </tbody></table></div></div>
 <div class="panel"><div class="panel-title"><h2>Diagnostics</h2><span>scan notes</span></div>
 <div class="scroll"><table><thead><tr><th>Level</th><th>Code</th><th>Message</th></tr></thead><tbody>
 <tr class="row" data-search="info hm020 example.modb.dynamicpatch resolves its target at runtime (targetmethod/targetmethods). the static map may be incomplete for this patch. "><td><span class="pill info">info</span></td><td><code>HM020</code></td><td>Example.ModB.DynamicPatch resolves its target at runtime (TargetMethod/TargetMethods). The static map may be incomplete for this patch.</td></tr>
 </tbody></table></div>
 </div></section>
-<footer>Generated by <a href="https://github.com/flaxdmin199/HarmonyMap">HarmonyMap</a>. Static analysis only: no mod code was executed.</footer>
+<footer><span class="footer-mark" aria-hidden="true">H</span><span>Generated by <a href="https://github.com/flaxdmin199/HarmonyMap">HarmonyMap</a><br><small>Static metadata analysis. No mod code was executed.</small></span></footer>
 </div>
-<script>function filterRows(){var q=document.getElementById('q').value.toLowerCase().trim();var rows=document.querySelectorAll('.row');rows.forEach(function(el){el.classList.toggle('hidden',!!q&&(el.getAttribute('data-search')||'').indexOf(q)<0);});if(!q)return;document.querySelectorAll('details.row').forEach(function(d){var self=(d.getAttribute('data-search')||'').indexOf(q)>=0;var child=d.querySelector('tr.row:not(.hidden)');if(self){d.querySelectorAll('tr.row').forEach(function(r){r.classList.remove('hidden');});}if(self||child){d.classList.remove('hidden');d.open=true;}});}
+<script>function filterRows(){var box=document.getElementById('q');var q=box.value.toLowerCase().trim();var rows=document.querySelectorAll('.row');rows.forEach(function(el){el.classList.toggle('hidden',!!q&&(el.getAttribute('data-search')||'').indexOf(q)<0);});if(q){document.querySelectorAll('details.row').forEach(function(d){var self=(d.getAttribute('data-search')||'').indexOf(q)>=0;var child=d.querySelector('tr.row:not(.hidden)');if(self){d.querySelectorAll('tr.row').forEach(function(r){r.classList.remove('hidden');});}if(self||child){d.classList.remove('hidden');d.open=true;}});}updateCount(q);}
+function updateCount(q){var el=document.getElementById('match-count');if(!el)return;if(!q){el.textContent='All rows';el.classList.remove('empty-match');return;}var shown=document.querySelectorAll('.row:not(.hidden)').length;el.textContent=shown+' match'+(shown===1?'':'es');el.classList.toggle('empty-match',shown===0);}
 function expandAll(){document.querySelectorAll('details').forEach(function(d){d.open=true;});}
-function collapseAll(){document.querySelectorAll('details').forEach(function(d){d.open=false;});}</script></body></html>
+function collapseAll(){document.querySelectorAll('details').forEach(function(d){d.open=false;});}
+document.addEventListener('keydown',function(e){var box=document.getElementById('q');if(!box)return;if(e.key==='/'&&document.activeElement!==box){e.preventDefault();box.focus();box.select();}if(e.key==='Escape'&&document.activeElement===box){box.value='';filterRows();box.blur();}});</script></body></html>

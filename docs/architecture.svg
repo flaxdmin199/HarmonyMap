@@ -1,76 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="420" viewBox="0 0 1180 420" role="img" aria-labelledby="title desc">
-  <title id="title">How HarmonyMap works</title>
-  <desc id="desc">Plugin assemblies flow through static metadata analysis into a conflict model and standalone reports.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="460" viewBox="0 0 1180 460" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">How HarmonyMap works</title>
+  <desc id="archDesc">Plugin assemblies flow through static metadata analysis into a conflict model and standalone reports.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07101d"/>
-      <stop offset="1" stop-color="#0c1629"/>
+    <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a13"/>
+      <stop offset=".55" stop-color="#081626"/>
+      <stop offset="1" stop-color="#121735"/>
     </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".34"/>
+    <linearGradient id="aBrand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#62c3ff"/>
+      <stop offset="1" stop-color="#b184ff"/>
+    </linearGradient>
+    <pattern id="aGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#8bc8ff" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="aShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#000" flood-opacity=".38"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0l10 5-10 5Z" fill="#4c6e95"/>
+    <marker id="aArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5Z" fill="#5f7ea5"/>
     </marker>
   </defs>
-  <rect width="1180" height="420" rx="28" fill="url(#bg)"/>
-  <text x="52" y="63" fill="#e9f1ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="800" font-size="30">From mod folder to actionable patch map</text>
-  <text x="52" y="93" fill="#8fa3bf" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17">Read-only metadata analysis. Local output. Zero mod execution.</text>
 
-  <g stroke="#4c6e95" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M283 226H337"/>
-    <path d="M589 226H643"/>
-    <path d="M895 226H949"/>
+  <rect width="1180" height="460" rx="28" fill="url(#aBg)"/>
+  <rect width="1180" height="460" rx="28" fill="url(#aGrid)"/>
+  <ellipse cx="90" cy="410" rx="350" ry="210" fill="#5fb2ff" opacity=".08"/>
+  <ellipse cx="1110" cy="30" rx="330" ry="230" fill="#a78bfa" opacity=".1"/>
+  <rect x="1.5" y="1.5" width="1177" height="457" rx="26.5" fill="none" stroke="#263b59" stroke-width="3"/>
+
+  <text x="52" y="62" fill="#edf6ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="800" font-size="32" letter-spacing="-.5">From mod folder to actionable patch map</text>
+  <text x="52" y="95" fill="#8fa8c7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17">Read-only metadata analysis. Local output. Zero mod execution.</text>
+
+  <g stroke="#5f7ea5" stroke-width="3" fill="none" marker-end="url(#aArrow)">
+    <path d="M283 238H337"/>
+    <path d="M589 238H643"/>
+    <path d="M895 238H949"/>
   </g>
 
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" filter="url(#shadow)">
-    <g transform="translate(52 139)">
-      <rect width="227" height="174" rx="22" fill="#0e1d31" stroke="#28415e"/>
-      <rect x="20" y="20" width="46" height="46" rx="12" fill="#112d47"/>
-      <path d="M31 34h24v19H31zM34 30h10l4 4h7" fill="none" stroke="#5fb2ff" stroke-width="3" stroke-linejoin="round"/>
-      <text x="20" y="96" fill="#e9f1ff" font-weight="700" font-size="20">Plugin assemblies</text>
-      <text x="20" y="124" fill="#8fa3bf" font-size="15">BepInEx/plugins/**/*.dll</text>
-      <text x="20" y="148" fill="#8fa3bf" font-size="15">Optional game Managed/</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" filter="url(#aShadow)">
+    <g transform="translate(52 145)">
+      <rect width="227" height="186" rx="23" fill="#0d1b2f" stroke="#2b4565"/>
+      <rect x="20" y="21" width="48" height="48" rx="13" fill="#102e4a"/>
+      <path d="M31 36h25v21H31zM35 31h10l5 5h6" fill="none" stroke="#62c3ff" stroke-width="3" stroke-linejoin="round"/>
+      <text x="20" y="101" fill="#edf6ff" font-weight="750" font-size="20">Plugin assemblies</text>
+      <text x="20" y="130" fill="#8fa8c7" font-size="15">BepInEx/plugins/**/*.dll</text>
+      <text x="20" y="155" fill="#8fa8c7" font-size="15">Optional game Managed/</text>
     </g>
 
-    <g transform="translate(341 139)">
-      <rect width="244" height="174" rx="22" fill="#0e1d31" stroke="#28415e"/>
-      <rect x="20" y="20" width="46" height="46" rx="12" fill="#172744"/>
-      <circle cx="43" cy="43" r="9" fill="none" stroke="#a78bfa" stroke-width="3"/>
-      <path d="M43 27v5M43 54v5M27 43h5M54 43h5" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
-      <text x="20" y="96" fill="#e9f1ff" font-weight="700" font-size="20">Cecil metadata scan</text>
-      <text x="20" y="124" fill="#8fa3bf" font-size="15">Attributes · types · references</text>
-      <text x="20" y="148" fill="#4fd58f" font-weight="700" font-size="15">Never loaded, never run</text>
+    <g transform="translate(341 145)">
+      <rect width="244" height="186" rx="23" fill="#0d1b2f" stroke="#2b4565"/>
+      <rect x="20" y="21" width="48" height="48" rx="13" fill="#182945"/>
+      <circle cx="44" cy="45" r="11" fill="none" stroke="#b184ff" stroke-width="3"/>
+      <path d="M44 27v7M44 56v7M26 45h7M55 45h7" stroke="#b184ff" stroke-width="3" stroke-linecap="round"/>
+      <text x="20" y="101" fill="#edf6ff" font-weight="750" font-size="20">Cecil metadata scan</text>
+      <text x="20" y="130" fill="#8fa8c7" font-size="15">Attributes · types · references</text>
+      <text x="20" y="155" fill="#4fd58f" font-weight="750" font-size="15">Never loaded, never run</text>
     </g>
 
-    <g transform="translate(647 139)">
-      <rect width="244" height="174" rx="22" fill="#0e1d31" stroke="#28415e"/>
-      <rect x="20" y="20" width="46" height="46" rx="12" fill="#2b222c"/>
-      <path d="M33 34l20 18M53 34L33 52" stroke="#ff6b7a" stroke-width="4" stroke-linecap="round"/>
-      <text x="20" y="96" fill="#e9f1ff" font-weight="700" font-size="20">Conflict model</text>
-      <text x="20" y="124" fill="#8fa3bf" font-size="15">Targets · kinds · priorities</text>
-      <text x="20" y="148" fill="#8fa3bf" font-size="15">Critical · warning · info</text>
+    <g transform="translate(647 145)">
+      <rect width="244" height="186" rx="23" fill="#0d1b2f" stroke="#2b4565"/>
+      <rect x="20" y="21" width="48" height="48" rx="13" fill="#301b29"/>
+      <path d="M34 35l20 20M54 35L34 55" stroke="#ff6b8b" stroke-width="4" stroke-linecap="round"/>
+      <text x="20" y="101" fill="#edf6ff" font-weight="750" font-size="20">Conflict model</text>
+      <text x="20" y="130" fill="#8fa8c7" font-size="15">Targets · kinds · priorities</text>
+      <text x="20" y="155" fill="#8fa8c7" font-size="15">Critical · warning · info</text>
     </g>
 
-    <g transform="translate(953 139)">
-      <rect width="175" height="174" rx="22" fill="#0e1d31" stroke="#28415e"/>
-      <rect x="20" y="20" width="46" height="46" rx="12" fill="#112e2b"/>
-      <path d="M32 31h22v24H32zM37 39h12M37 45h12M37 51h7" fill="none" stroke="#4fd58f" stroke-width="2.5" stroke-linejoin="round"/>
-      <text x="20" y="96" fill="#e9f1ff" font-weight="700" font-size="20">Reports</text>
-      <text x="20" y="124" fill="#8fa3bf" font-size="15">Interactive HTML</text>
-      <text x="20" y="148" fill="#8fa3bf" font-size="15">Stable JSON</text>
+    <g transform="translate(953 145)">
+      <rect width="175" height="186" rx="23" fill="#0d1b2f" stroke="#2b4565"/>
+      <rect x="20" y="21" width="48" height="48" rx="13" fill="#102f2c"/>
+      <path d="M32 33h24v26H32zM37 42h14M37 48h14M37 54h8" fill="none" stroke="#4fd58f" stroke-width="2.7" stroke-linejoin="round"/>
+      <text x="20" y="101" fill="#edf6ff" font-weight="750" font-size="20">Reports</text>
+      <text x="20" y="130" fill="#8fa8c7" font-size="15">Interactive HTML</text>
+      <text x="20" y="155" fill="#8fa8c7" font-size="15">Stable JSON</text>
     </g>
   </g>
 
-  <g transform="translate(52 352)" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="13">
-    <rect width="1076" height="38" rx="12" fill="#0b192a" stroke="#1e314a"/>
-    <circle cx="22" cy="19" r="5" fill="#4fd58f"/>
-    <text x="39" y="24" fill="#8fa3bf">local-only</text>
-    <circle cx="166" cy="19" r="5" fill="#5fb2ff"/>
-    <text x="183" y="24" fill="#8fa3bf">cross-platform</text>
-    <circle cx="345" cy="19" r="5" fill="#a78bfa"/>
-    <text x="362" y="24" fill="#8fa3bf">automation-friendly</text>
-    <circle cx="579" cy="19" r="5" fill="#ffd166"/>
-    <text x="596" y="24" fill="#8fa3bf">conservative heuristics</text>
+  <g transform="translate(52 375)" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="13">
+    <rect width="1076" height="42" rx="14" fill="#0a1728" stroke="#203551"/>
+    <circle cx="24" cy="21" r="5" fill="#4fd58f"/>
+    <text x="42" y="26" fill="#8fa8c7">local-only</text>
+    <circle cx="169" cy="21" r="5" fill="#62c3ff"/>
+    <text x="187" y="26" fill="#8fa8c7">cross-platform</text>
+    <circle cx="351" cy="21" r="5" fill="#b184ff"/>
+    <text x="369" y="26" fill="#8fa8c7">automation-friendly</text>
+    <circle cx="606" cy="21" r="5" fill="#ffd166"/>
+    <text x="624" y="26" fill="#8fa8c7">conservative heuristics</text>
   </g>
 </svg>

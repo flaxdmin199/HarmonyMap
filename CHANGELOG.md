@@ -7,13 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- Updated Spectre.Console and test infrastructure dependencies after cross-platform build, format and smoke-scan verification.
+## [0.1.2] - 2026-12-07
 
 ### Added
 
-- Added a GitHub Pages landing page and a sanitised interactive example report generated from the test fixtures.
+- GitHub Pages project site with a sanitised interactive example report generated from the test fixtures.
+- Animated terminal demo (`docs/terminal-demo.gif`), project logo, redesigned hero and architecture artwork and a 1280x640 social preview card.
+- Reproducible media generation scripts in `scripts/`.
+
+### Changed
+
+- Redesigned the generated HTML report: brand lockup, status card with severity breakdown, sticky search with match counter, `/` and `Esc` keyboard shortcuts, animated disclosure rows and a unified palette shared with the project site.
+- Rebuilt the GitHub Pages landing page with sticky navigation and Open Graph metadata.
+- Updated Spectre.Console and test infrastructure dependencies after cross-platform build, format and smoke-scan verification.
+- Aligned package versions across the CLI and Core projects.
 
 ## [0.1.1] - 2026-12-07
 
@@ -43,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--fail-on-conflict` flag and exit code 2 for CI gating.
 - Integration test suite with synthetic game, Harmony and mod assemblies.
 
-[Unreleased]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/flaxdmin199/HarmonyMap/releases/tag/v0.1.0
