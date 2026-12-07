@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <PackageId>HarmonyMap.Core</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>flaxdmin199</Authors>
     <Description>Core scanner and report generator for HarmonyMap.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
