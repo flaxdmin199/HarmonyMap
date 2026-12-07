@@ -1,5 +1,5 @@
-using HarmonyMap.Core;
 using System.Text.Json;
+using HarmonyMap.Core;
 using Xunit;
 
 namespace HarmonyMap.Tests;

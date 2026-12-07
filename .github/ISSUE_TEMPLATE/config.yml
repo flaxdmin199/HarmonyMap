@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage question
+    url: https://github.com/flaxdmin199/HarmonyMap/discussions/new?category=q-a
+    about: Ask how to scan a modpack, interpret a report or integrate hmap in CI.
+  - name: Security vulnerability
+    url: https://github.com/flaxdmin199/HarmonyMap/security/advisories/new
+    about: Report a security issue privately. Do not open a public issue.
+  - name: Support guide
+    url: https://github.com/flaxdmin199/HarmonyMap/blob/main/SUPPORT.md
+    about: Where to look before filing an issue.

@@ -1,20 +1,64 @@
 name: Feature request
-description: Suggest a new detection or report improvement
-labels: [enhancement]
+description: Propose a focused detection, report or automation improvement
+labels: [enhancement, needs-triage]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Strong requests describe a real modpack workflow and the output needed. Check the roadmap before filing.
+
   - type: textarea
     id: problem
     attributes:
-      label: Problem
-      description: What are you trying to figure out about your modpack that HarmonyMap does not show today?
+      label: Problem to solve
+      description: What are you trying to understand about a modpack that HarmonyMap cannot show today?
+      placeholder: "When ..., I need to ..., because ..."
     validations:
       required: true
-  - type: textarea
-    id: proposal
+
+  - type: dropdown
+    id: area
     attributes:
-      label: Proposed behaviour
+      label: Area
+      options:
+        - Static patch detection
+        - Conflict heuristics
+        - HTML report
+        - JSON / automation
+        - CLI and packaging
+        - Loader support
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: desired
+    attributes:
+      label: Desired output or behaviour
+      description: Describe the user-visible result, not only an implementation.
+    validations:
+      required: true
+
   - type: textarea
     id: example
     attributes:
-      label: Example patch code that should trigger it
+      label: Minimal example
+      description: Add patch code, a sanitised JSON fragment or a concrete report example.
       render: csharp
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+      description: How do you solve or investigate this today?
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can preserve the rule that static scans never execute mod code.
+          required: true
+        - label: This can preserve offline, self-contained scan output.
+          required: true

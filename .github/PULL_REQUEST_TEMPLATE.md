@@ -1,11 +1,24 @@
-## What does this change?
+## What changed?
 
-<!-- One or two sentences. Link the issue if there is one. -->
+<!-- Explain the user-visible change in two or three sentences. Link the issue. -->
+
+Closes #
+
+## Why?
+
+<!-- What real scan, report or contributor workflow does this improve? -->
+
+## Evidence
+
+<!-- Add tests, fixture output, screenshots or a before/after JSON fragment. -->
 
 ## Checklist
 
-- [ ] `dotnet test HarmonyMap.slnx` passes locally
-- [ ] New scanner behaviour is covered by a fixture and a test
-- [ ] Scanned assemblies are still never executed
-- [ ] HTML report stays self-contained (no external assets)
-- [ ] `CHANGELOG.md` updated under Unreleased
+- [ ] `dotnet format HarmonyMap.slnx --verify-no-changes` passes
+- [ ] `dotnet test HarmonyMap.slnx -c Release` passes
+- [ ] New scanner behaviour is covered by a compiled fixture and a test
+- [ ] Scanned assemblies are still never loaded or executed
+- [ ] The scan path remains offline
+- [ ] The HTML report remains self-contained
+- [ ] Public JSON model changes are intentional and documented
+- [ ] `CHANGELOG.md` is updated under `Unreleased`

@@ -1,32 +1,88 @@
 name: Bug report
-description: Something is wrong in a scan or report
-labels: [bug]
+description: Report an incorrect scan, crash or broken report
+labels: [bug, needs-triage]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make HarmonyMap more accurate. Search existing issues first and remove private paths before posting a report.
+
   - type: input
     id: version
     attributes:
       label: HarmonyMap version
-      placeholder: "0.1.0 (from hmap --help or the report footer)"
+      description: Use the version shown in the report or release asset.
+      placeholder: "0.1.0"
     validations:
       required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+
   - type: input
     id: game
     attributes:
       label: Game and mod loader
-      placeholder: "e.g. Valheim, BepInEx 5.4.23"
-  - type: textarea
-    id: what
-    attributes:
-      label: What happened?
-      description: Include the command you ran and the output. Attach the JSON report if you can (remove paths you do not want to share).
+      placeholder: "Game name, BepInEx 5/6, Mono or IL2CPP"
     validations:
       required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: Remove private paths or replace them with placeholders.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happened? Include the smallest reproducible steps.
+    validations:
+      required: true
+
   - type: textarea
     id: expected
     attributes:
-      label: What did you expect?
+      label: Expected result
+    validations:
+      required: true
+
   - type: textarea
     id: diagnostics
     attributes:
-      label: Diagnostics shown in the report
+      label: Diagnostics or terminal output
+      description: Paste relevant output. Attach sanitised JSON when it helps.
       render: text
+
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Minimal fixture or patch shape
+      description: Share minimal C# source when possible. Do not upload third-party DLLs without permission.
+      render: csharp
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for this error or diagnostic code.
+          required: true
+        - label: I removed private paths, proprietary files and secrets.
+          required: true
+        - label: I understand a shared target alone does not prove incompatibility.
+          required: true

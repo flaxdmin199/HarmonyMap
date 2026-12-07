@@ -44,3 +44,7 @@ desktop.ini
 secrets.json
 *.pfx
 *.snk
+
+## Local demo scans
+sample/
+artifacts/

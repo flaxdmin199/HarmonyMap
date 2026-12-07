@@ -1,16 +1,20 @@
 # Contributing to HarmonyMap
 
-Thanks for your interest in improving HarmonyMap. This is a focused tool, so small, well-scoped contributions are the easiest to review and merge.
+Thank you for improving HarmonyMap. Small, focused changes with a compiled fixture are the fastest to review and the least likely to produce false confidence in scan results.
 
-## Ground rules
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-- HarmonyMap performs **static analysis only**. It must never load or execute scanned plugin assemblies. Any change that would run mod code will be rejected.
-- Scans must stay offline. Do not add network calls to the scan path.
-- Keep the HTML report self-contained: no CDN links, remote fonts or external scripts.
+## Non-negotiable design rules
 
-## Getting started
+- **Static analysis only.** Never load or execute a scanned plugin assembly.
+- **Offline scans.** Do not add network calls to the scan path.
+- **Read-only inputs.** Never modify game files, plugin DLLs or their configuration.
+- **Self-contained reports.** No CDN, remote font, image, script or stylesheet in generated HTML.
+- **Evidence over guesses.** Every new detection needs a compiled fixture and an assertion.
 
-Requirements: [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
+## Development setup
+
+Install the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0), then:
 
 ```bash
 git clone https://github.com/flaxdmin199/HarmonyMap.git
@@ -18,31 +22,65 @@ cd HarmonyMap
 dotnet restore HarmonyMap.slnx
 dotnet build HarmonyMap.slnx -c Release
 dotnet test HarmonyMap.slnx -c Release
+dotnet format HarmonyMap.slnx --verify-no-changes
 ```
 
-## Making a change
+## Choose the right change
 
-1. Open an issue first for anything beyond a small fix, so we can agree on the approach.
-2. Create a branch from `main`.
-3. Add or update tests in `tests/HarmonyMap.Tests`. New scanner behaviour needs a fixture that proves it.
-4. Keep the public report model (`src/HarmonyMap.Core/Models.cs`) stable where possible. The JSON report is a contract for automation; breaking changes need a changelog entry.
-5. Run the full build and test suite locally before opening a pull request.
-6. Update `CHANGELOG.md` under `Unreleased`.
+Good first contributions:
 
-## Adding a new detection
+- A minimal fixture for a Harmony attribute shape not currently covered.
+- A report accessibility or keyboard-navigation fix.
+- A diagnostic with a concrete real-world trigger.
+- Documentation corrections with verified commands.
 
-The test fixtures are compiled assemblies that mimic real mods:
+Discuss first:
 
-- `tests/Fixtures/GameLib` is a fake `Assembly-CSharp` with methods to patch.
-- `tests/Fixtures/HarmonyLib` provides attribute shapes read by Cecil.
-- `tests/Fixtures/Example.ModA` and `Example.ModB` are sample mods.
+- JSON schema changes.
+- New conflict severity rules.
+- Support for another mod loader.
+- Runtime inspection or anything that requires launching a game.
+- New dependencies in the scanner or generated report.
 
-To cover a new case, add the pattern to a fixture mod, then assert on the resulting report. This keeps detections honest: if a fixture does not produce the signal, the detection does not ship.
+## Workflow
 
-## Commit messages
+1. Search existing issues and the [roadmap](ROADMAP.md).
+2. Open an issue before a non-trivial change so the approach can be agreed.
+3. Branch from `main` and keep the change focused.
+4. Add or update fixtures and tests.
+5. Run format, build and tests locally.
+6. Update `CHANGELOG.md` under `Unreleased` for user-visible changes.
+7. Open a pull request and include the evidence used to validate it.
 
-Short, present-tense summaries are preferred, for example `Detect reverse patch targets` or `Fix overload merge for constructors`. Conventional Commit prefixes are welcome but not required.
+## Adding a scanner detection
 
-## Code of conduct
+Fixtures are compiled assemblies, not mocked attribute strings:
 
-Be respectful and constructive. Assume good faith, keep discussion on the technical merits, and help newcomers.
+- `tests/Fixtures/GameLib` — synthetic `Assembly-CSharp` targets.
+- `tests/Fixtures/HarmonyLib` — Harmony and BepInEx attribute shapes read by Cecil.
+- `tests/Fixtures/Example.ModA` and `Example.ModB` — synthetic plugins.
+- `tests/HarmonyMap.Tests` — end-to-end assertions over the generated model.
+
+Add the smallest patch declaration that proves the new shape. Assert both the intended match and any boundary case that could create a false positive.
+
+## Public contracts
+
+Treat `src/HarmonyMap.Core/Models.cs` and the JSON report as public automation contracts. Before changing them, explain:
+
+- Why the existing model is insufficient.
+- Whether consumers can continue reading old fields.
+- How the change will be versioned before `1.0.0`.
+
+## Commit and pull request style
+
+Use short, present-tense commit subjects, for example:
+
+- `Detect reverse patch targets`
+- `Fix constructor overload grouping`
+- `Improve report keyboard navigation`
+
+Conventional Commit prefixes are welcome but not required. Pull requests should contain one logical change, a linked issue when applicable and proof that the result works.
+
+## Security-sensitive findings
+
+Do not open a public issue for a crafted assembly that triggers code execution, path traversal, denial of service or another vulnerability. Follow [SECURITY.md](SECURITY.md).

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Rebuilt the README as a visual landing page with product artwork, terminal preview, report showcase, architecture diagram and clearer installation paths.
+- Added a complete CLI reference, roadmap, support guide, code of conduct and expanded contributor documentation.
+- Added Dependabot, CODEOWNERS, issue forms, pull request checks and categorised release-note configuration.
+- Updated GitHub Actions to current major versions and added formatting verification to CI.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
