@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HarmonyMap report</title>
+<style>:root{color-scheme:dark;--bg:#07101d;--panel:rgba(16,27,45,.86);--text:#e9f1ff;--muted:#8fa3bf;--line:#243650;--blue:#5fb2ff;--green:#4fd58f;--yellow:#ffd166;--red:#ff6b7a;--violet:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#17365c 0,#07101d 55%,#04080f 100%);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+a{color:var(--blue)}
+.shell{max-width:1180px;margin:auto;padding:32px 20px 56px}
+.hero{display:flex;gap:24px;justify-content:space-between;align-items:stretch;padding:32px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(95,178,255,.16),rgba(167,139,250,.08)),var(--panel);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.eyebrow{margin:0 0 8px;color:var(--blue);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}
+h1{margin:0;font-size:44px;line-height:1.05;letter-spacing:-.03em}
+.sub{max-width:760px;color:var(--muted);font-size:15px;margin:12px 0 0}
+.status-card{min-width:220px;padding:22px;border:1px solid var(--line);border-radius:22px;background:rgba(7,16,29,.75);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.status-card strong{font-size:56px;line-height:1}
+.status-card small,.muted{color:var(--muted)}
+.status-critical{border-color:rgba(255,107,122,.5)}.status-warning{border-color:rgba(255,209,102,.5)}.status-ok{border-color:rgba(79,213,143,.5)}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0}
+.metric{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.metric span,.metric em{display:block;color:var(--muted);font-style:normal;font-size:12px}
+.metric span{text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.metric strong{display:block;font-size:32px;margin:4px 0}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;gap:10px;margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:18px;background:rgba(7,16,29,.9);backdrop-filter:blur(12px)}
+input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#060d19;color:var(--text);font:inherit}
+button{border:1px solid var(--line);border-radius:12px;background:#132540;color:var(--text);padding:0 14px;cursor:pointer;font:inherit}
+button:hover{background:#1a3254}
+.panel{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.panel-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.panel-title h2{margin:0;font-size:21px}
+.panel-title span,footer{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.pill.ok{background:rgba(79,213,143,.15);color:var(--green)}
+.pill.warning{background:rgba(255,209,102,.15);color:var(--yellow)}
+.pill.critical,.pill.error{background:rgba(255,107,122,.15);color:var(--red)}
+.pill.info{background:rgba(95,178,255,.15);color:var(--blue)}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px}
+details{border:1px solid var(--line);border-radius:16px;background:rgba(7,16,29,.5);margin:10px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary strong{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all}
+summary em{color:var(--muted);font-style:normal;white-space:nowrap}
+.reason{margin:0 16px 10px;color:var(--muted)}
+.mods{margin:0 16px 6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.num{text-align:right}
+code{color:#b7dcff;background:rgba(95,178,255,.08);border:1px solid rgba(95,178,255,.16);border-radius:6px;padding:1px 5px;font-size:12px}
+.kind{font-weight:800}
+.kind-prefix{color:var(--blue)}.kind-postfix{color:var(--green)}.kind-transpiler,.kind-ilmanipulator,.kind-reversepatch{color:var(--red)}.kind-finalizer{color:var(--violet)}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
+.hidden{display:none!important}
+small{color:var(--muted)}
+footer{text-align:center;margin-top:26px;font-size:13px}
+@media(max-width:900px){.hero,.grid2{display:block}.status-card{margin-top:18px}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}.toolbar{position:static;flex-wrap:wrap}.toolbar input{flex-basis:100%}}</style></head><body>
+<div class="shell">
+<header class="hero">
+<div class="hero-text"><p class="eyebrow">HarmonyMap</p>
+<h1>HarmonyMap report</h1>
+<p class="sub">Scanned <code>BepInEx/plugins</code><br>Example scan &middot; HarmonyMap 0.1.1</p></div>
+<div class="status-card status-warning"><span class="pill warning">Review needed</span><strong>2</strong><span class="muted">shared targets</span><small>0 critical &middot; 1 warning</small></div></header>
+<section class="metrics">
+<div class="metric"><span>Assemblies</span><strong>2</strong><em>2 with patches</em></div>
+<div class="metric"><span>Patch classes</span><strong>7</strong><em>Harmony containers</em></div>
+<div class="metric"><span>Patch methods</span><strong>8</strong><em>prefix / postfix / transpiler</em></div>
+<div class="metric"><span>Targets</span><strong>5</strong><em>game methods touched</em></div>
+<div class="metric"><span>Diagnostics</span><strong>1</strong><em>notes and risks</em></div>
+</section>
+<section class="toolbar"><input id="q" type="search" placeholder="Filter by target, mod, assembly or patch kind" oninput="filterRows()"><button type="button" onclick="expandAll()">Expand all</button><button type="button" onclick="collapseAll()">Collapse all</button></section>
+<section class="panel"><div class="panel-title"><h2>Conflict hot spots</h2><span>sorted by severity</span></div>
+<details class="row" open data-search="game.player.takedamage(system.int32) example mod a example mod b an il-level patch shares this target with another mod. review ordering and whether the transpiler still finds its anchor instructions. warning">
+<summary><span class="pill warning">warning</span><strong>Game.Player.TakeDamage(System.Int32)</strong><em>3 patches &middot; 2 mods</em></summary>
+<p class="reason">An IL-level patch shares this target with another mod. Review ordering and whether the transpiler still finds its anchor instructions.</p>
+<p class="mods"><span class="tag">Example Mod A</span> <span class="tag">Example Mod B</span></p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="postfix example mod a postfix example.moda.playerdamagepatch game.player.takedamage(system.int32)"><td><span class="kind kind-postfix">Postfix</span></td><td>Example Mod A</td><td><code>Example.ModA.PlayerDamagePatch.Postfix</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+<tr class="row" data-search="prefix example mod a prefix example.moda.playerdamagepatch game.player.takedamage(system.int32)"><td><span class="kind kind-prefix">Prefix</span></td><td>Example Mod A</td><td><code>Example.ModA.PlayerDamagePatch.Prefix</code></td><td class="num">200</td><td>-</td><td>-</td></tr>
+<tr class="row" data-search="transpiler example mod b transpiler example.modb.playerdamagetranspiler game.player.takedamage(system.int32)"><td><span class="kind kind-transpiler">Transpiler</span></td><td>Example Mod B</td><td><code>Example.ModB.PlayerDamageTranspiler.Transpiler</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+<details class="row" open data-search="game.world.save example mod a example mod b multiple mods patch this method. often safe, but this is the first place to look when behaviour changes. info">
+<summary><span class="pill info">info</span><strong>Game.World.Save</strong><em>2 patches &middot; 2 mods</em></summary>
+<p class="reason">Multiple mods patch this method. Often safe, but this is the first place to look when behaviour changes.</p>
+<p class="mods"><span class="tag">Example Mod A</span> <span class="tag">Example Mod B</span></p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="postfix example mod b postfix example.modb.savepostfix game.world.save"><td><span class="kind kind-postfix">Postfix</span></td><td>Example Mod B</td><td><code>Example.ModB.SavePostfix.Postfix</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+<tr class="row" data-search="prefix example mod a prefix example.moda.savepatch game.world.save"><td><span class="kind kind-prefix">Prefix</span></td><td>Example Mod A</td><td><code>Example.ModA.SavePatch.Prefix</code></td><td class="num">-</td><td>-</td><td>example.mod.b</td></tr>
+</tbody></table></div>
+</details>
+</section>
+<section class="panel"><div class="panel-title"><h2>Target map</h2><span>every patched game method</span></div>
+<details class="row" data-search="game.player.takedamage(system.int32) example mod a example mod b">
+<summary><strong>Game.Player.TakeDamage(System.Int32)</strong><em>3 patches &middot; 2 mods</em></summary>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="postfix example mod a postfix example.moda.playerdamagepatch game.player.takedamage(system.int32)"><td><span class="kind kind-postfix">Postfix</span></td><td>Example Mod A</td><td><code>Example.ModA.PlayerDamagePatch.Postfix</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+<tr class="row" data-search="prefix example mod a prefix example.moda.playerdamagepatch game.player.takedamage(system.int32)"><td><span class="kind kind-prefix">Prefix</span></td><td>Example Mod A</td><td><code>Example.ModA.PlayerDamagePatch.Prefix</code></td><td class="num">200</td><td>-</td><td>-</td></tr>
+<tr class="row" data-search="transpiler example mod b transpiler example.modb.playerdamagetranspiler game.player.takedamage(system.int32)"><td><span class="kind kind-transpiler">Transpiler</span></td><td>Example Mod B</td><td><code>Example.ModB.PlayerDamageTranspiler.Transpiler</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+<details class="row" data-search="game.world.save example mod a example mod b">
+<summary><strong>Game.World.Save</strong><em>2 patches &middot; 2 mods</em></summary>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="postfix example mod b postfix example.modb.savepostfix game.world.save"><td><span class="kind kind-postfix">Postfix</span></td><td>Example Mod B</td><td><code>Example.ModB.SavePostfix.Postfix</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+<tr class="row" data-search="prefix example mod a prefix example.moda.savepatch game.world.save"><td><span class="kind kind-prefix">Prefix</span></td><td>Example Mod A</td><td><code>Example.ModA.SavePatch.Prefix</code></td><td class="num">-</td><td>-</td><td>example.mod.b</td></tr>
+</tbody></table></div>
+</details>
+<details class="row" data-search="&lt;runtime-target&gt; example.modb.dynamicpatch example mod b">
+<summary><strong>&lt;runtime-target&gt; Example.ModB.DynamicPatch</strong><em>1 patches &middot; 1 mods</em></summary>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="prefix example mod b prefix example.modb.dynamicpatch &lt;runtime-target&gt; example.modb.dynamicpatch"><td><span class="kind kind-prefix">Prefix</span></td><td>Example Mod B</td><td><code>Example.ModB.DynamicPatch.Prefix</code> <small>(runtime target)</small></td><td class="num">-</td><td>-</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+<details class="row" data-search="game.player.heal example mod b">
+<summary><strong>Game.Player.Heal</strong><em>1 patches &middot; 1 mods</em></summary>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="prefix example mod b prefix example.modb.healpatch game.player.heal"><td><span class="kind kind-prefix">Prefix</span></td><td>Example Mod B</td><td><code>Example.ModB.HealPatch.Prefix</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+<details class="row" data-search="game.world.tick example mod a">
+<summary><strong>Game.World.Tick</strong><em>1 patches &middot; 1 mods</em></summary>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Mod</th><th>Patch method</th><th class="num">Priority</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr class="row" data-search="postfix example mod a aftertick example.moda.worldpatch game.world.tick"><td><span class="kind kind-postfix">Postfix</span></td><td>Example Mod A</td><td><code>Example.ModA.WorldPatch.AfterTick</code></td><td class="num">-</td><td>-</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+</section>
+<section class="grid2">
+<div class="panel"><div class="panel-title"><h2>Assemblies</h2><span>plugins found</span></div><div class="scroll"><table><thead><tr><th>Assembly</th><th>Mod</th><th>Version</th><th class="num">Patch classes</th></tr></thead><tbody>
+<tr class="row" data-search="example.moda example mod a example.mod.a BepInEx/plugins\example.moda.dll"><td><code title="BepInEx/plugins\Example.ModA.dll">Example.ModA</code></td><td>Example Mod A</td><td>1.0.0</td><td class="num">3</td></tr>
+<tr class="row" data-search="example.modb example mod b example.mod.b BepInEx/plugins\example.modb.dll"><td><code title="BepInEx/plugins\Example.ModB.dll">Example.ModB</code></td><td>Example Mod B</td><td>2.1.0</td><td class="num">4</td></tr>
+</tbody></table></div></div>
+<div class="panel"><div class="panel-title"><h2>Diagnostics</h2><span>scan notes</span></div>
+<div class="scroll"><table><thead><tr><th>Level</th><th>Code</th><th>Message</th></tr></thead><tbody>
+<tr class="row" data-search="info hm020 example.modb.dynamicpatch resolves its target at runtime (targetmethod/targetmethods). the static map may be incomplete for this patch. "><td><span class="pill info">info</span></td><td><code>HM020</code></td><td>Example.ModB.DynamicPatch resolves its target at runtime (TargetMethod/TargetMethods). The static map may be incomplete for this patch.</td></tr>
+</tbody></table></div>
+</div></section>
+<footer>Generated by <a href="https://github.com/flaxdmin199/HarmonyMap">HarmonyMap</a>. Static analysis only: no mod code was executed.</footer>
+</div>
+<script>function filterRows(){var q=document.getElementById('q').value.toLowerCase().trim();var rows=document.querySelectorAll('.row');rows.forEach(function(el){el.classList.toggle('hidden',!!q&&(el.getAttribute('data-search')||'').indexOf(q)<0);});if(!q)return;document.querySelectorAll('details.row').forEach(function(d){var self=(d.getAttribute('data-search')||'').indexOf(q)>=0;var child=d.querySelector('tr.row:not(.hidden)');if(self){d.querySelectorAll('tr.row').forEach(function(r){r.classList.remove('hidden');});}if(self||child){d.classList.remove('hidden');d.open=true;}});}
+function expandAll(){document.querySelectorAll('details').forEach(function(d){d.open=true;});}
+function collapseAll(){document.querySelectorAll('details').forEach(function(d){d.open=false;});}</script></body></html>

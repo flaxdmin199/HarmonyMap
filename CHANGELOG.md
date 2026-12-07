@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated Spectre.Console and test infrastructure dependencies after cross-platform build, format and smoke-scan verification.
+
+### Added
+
+- Added a GitHub Pages landing page and a sanitised interactive example report generated from the test fixtures.
+
 ## [0.1.1] - 2026-12-07
 
 ### Changed
@@ -35,5 +43,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--fail-on-conflict` flag and exit code 2 for CI gating.
 - Integration test suite with synthetic game, Harmony and mod assemblies.
 
-[Unreleased]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/flaxdmin199/HarmonyMap/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/flaxdmin199/HarmonyMap/releases/tag/v0.1.0

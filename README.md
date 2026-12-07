@@ -12,7 +12,7 @@
   <p><strong>A local, read-only map of every detectable Harmony patch in a BepInEx modpack.</strong></p>
   <p>Find shared targets, ordering gaps, IL-level collisions and dependency drift<br/>without starting the game or executing a single mod assembly.</p>
 
-  [**Download**](https://github.com/flaxdmin199/HarmonyMap/releases/latest) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**The report**](#the-report) &nbsp;·&nbsp; [**Use in CI**](#use-in-ci) &nbsp;·&nbsp; [**Roadmap**](ROADMAP.md)
+  [**Download**](https://github.com/flaxdmin199/HarmonyMap/releases/latest) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**Live demo**](https://flaxdmin199.github.io/HarmonyMap/demo.html) &nbsp;·&nbsp; [**The report**](#the-report) &nbsp;·&nbsp; [**Use in CI**](#use-in-ci) &nbsp;·&nbsp; [**Roadmap**](ROADMAP.md)
 
 </div>
 
@@ -106,10 +106,12 @@ Open `harmony-map.html` in any modern browser. The report is a single standalone
 ## The report
 
 <p align="center">
-  <a href="docs/report-screenshot.png">
+  <a href="https://flaxdmin199.github.io/HarmonyMap/demo.html">
     <img src="docs/report-screenshot.png" alt="HarmonyMap interactive HTML report" width="100%" />
   </a>
 </p>
+
+[**Open the interactive example report →**](https://flaxdmin199.github.io/HarmonyMap/demo.html) It is generated from the synthetic test fixtures and contains no real user or modpack data.
 
 The HTML report is designed for modpack diagnosis, not just inventory:
 

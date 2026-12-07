@@ -8,7 +8,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>hmap</ToolCommandName>
     <PackageId>HarmonyMap.Cli</PackageId>
-    <Version>0.1.1</Version>
+    <Version>0.1.0</Version>
     <Authors>flaxdmin199</Authors>
     <Description>Visual Harmony patch map and conflict detector for BepInEx / Unity modpacks.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Spectre.Console" Version="0.50.0" />
+    <PackageReference Include="Spectre.Console" Version="0.57.2" />
   </ItemGroup>
 
   <ItemGroup>
